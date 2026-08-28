@@ -1,0 +1,45 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Find Domain",
+    "identifier": "did:web:finddomain.io"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:finddomain.io:server:domain-research-mcp",
+      "displayName": "Find Domain MCP Server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://finddomain.io/.well-known/mcp/server-card.json",
+      "representativeQueries": [
+        "MCP server for domain name suggestions",
+        "check domain availability from an agent",
+        "pay-per-use domain search tool with x402"
+      ]
+    },
+    {
+      "identifier": "urn:air:finddomain.io:api:domain-research",
+      "displayName": "Domain Research API",
+      "type": "application/openapi+json",
+      "url": "https://finddomain.io/openapi.json",
+      "representativeQueries": [
+        "suggest available domain names for my coffee startup",
+        "is example.com available to register",
+        "find .io domains similar to acme",
+        "check domain availability without an API key",
+        "run a full domain research job for my startup brief",
+        "one payment for a ranked shortlist of available domains"
+      ]
+    },
+    {
+      "identifier": "urn:air:finddomain.io:skill:find-domain",
+      "displayName": "Find Domain Agent Skill",
+      "type": "text/markdown",
+      "url": "https://finddomain.io/skill.md",
+      "representativeQueries": [
+        "how does an agent pay for domain lookups with x402",
+        "integrate domain search into my agent",
+        "pay-per-query domain API for AI agents"
+      ]
+    }
+  ]
+}
