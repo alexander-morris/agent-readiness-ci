@@ -30,6 +30,20 @@ gh variable set AGENT_READINESS_MIN_SCORE   --body "70"      # fail the check be
 gh variable set AGENT_READINESS_PUBLIC_DIR  --body "public"  # where autofix writes static files
 ```
 
+**Required for the autofix job only.** GitHub blocks Actions from opening pull
+requests by default — without this, the job commits and pushes fine and then
+fails on `gh pr create` with *"GitHub Actions is not permitted to create or
+approve pull requests"*:
+
+```bash
+gh api -X PUT repos/OWNER/REPO/actions/permissions/workflow \
+  -f default_workflow_permissions=write -F can_approve_pull_request_reviews=true
+```
+
+(Settings → Actions → General → *Allow GitHub Actions to create and approve pull
+requests*. Some orgs enforce this at the org level, in which case an owner has to
+flip it there.) The audit and comment workflows do **not** need it.
+
 ## What runs on a PR
 
 1. **`agent-readiness.yml`** (`pull_request`) resolves the URL to audit —
@@ -81,6 +95,10 @@ because getting those wrong automatically is worse than not doing them.
 **Forks:** autofix cannot open a PR into a fork branch (`GITHUB_TOKEN` has no
 write access there). The job says so in a comment instead of failing quietly.
 Run the generator locally in that case.
+
+**Note:** because `/agent-fix` is an `issue_comment` trigger, GitHub always runs
+the copy of the workflow on your **default branch** — edits to it on a feature
+branch have no effect until merged.
 
 ## Rate limits
 
