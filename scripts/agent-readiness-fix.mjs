@@ -8,7 +8,8 @@
  * already exists. Everything it cannot do safely is reported as a TODO for a human.
  *
  * Usage:
- *   node agent-readiness-fix.mjs --url https://example.com --public public [--audit audit/result.json]
+ *   node agent-readiness-fix.mjs --url https://example.com --public public \
+ *        [--audit audit/result.json] [--report-dir DIR]
  */
 
 import fs from 'node:fs';
@@ -25,6 +26,7 @@ const args = Object.fromEntries(
 const TARGET = args.url;
 const PUBLIC = args.public || 'public';
 const AUDIT = args.audit || 'audit/result.json';
+const REPORT_DIR = args['report-dir'] || 'audit';
 if (!TARGET) { console.error('error: --url required'); process.exit(2); }
 
 const failed = new Set();
@@ -163,7 +165,7 @@ if (todo.length) {
 }
 lines.push('<sub>Only files that did not already exist were written. No application code, HTML, or existing config was modified.</sub>');
 
-fs.mkdirSync('audit', { recursive: true });
-fs.writeFileSync('audit/fix-report.md', lines.join('\n'));
-fs.writeFileSync('audit/fix-count.txt', String(applied.length));
+fs.mkdirSync(REPORT_DIR, { recursive: true });
+fs.writeFileSync(path.join(REPORT_DIR, 'fix-report.md'), lines.join('\n'));
+fs.writeFileSync(path.join(REPORT_DIR, 'fix-count.txt'), String(applied.length));
 console.log(lines.join('\n'));

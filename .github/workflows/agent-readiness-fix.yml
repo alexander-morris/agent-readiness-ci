@@ -79,8 +79,9 @@ jobs:
           node scripts/agent-readiness-fix.mjs \
             --url "$VAR_URL" \
             --public "${{ vars.AGENT_READINESS_PUBLIC_DIR || 'public' }}" \
-            --audit audit/result.json
-          echo "count=$(cat audit/fix-count.txt)" >> "$GITHUB_OUTPUT"
+            --audit audit/result.json \
+            --report-dir "$RUNNER_TEMP/fixreport"
+          echo "count=$(cat "$RUNNER_TEMP/fixreport/fix-count.txt")" >> "$GITHUB_OUTPUT"
 
       - name: Open PR into the PR branch
         if: steps.pr.outputs.same_repo == 'true' && steps.gen.outputs.count != '0'
@@ -93,7 +94,8 @@ jobs:
           git config user.name  "agent-readiness[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
-          git add -A -- . ':!audit'
+          rm -rf audit
+          git add -A
           git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
           git commit -m "chore(agent-readiness): add derivable agent-discovery files"
           git push origin "$BRANCH"
@@ -102,4 +104,4 @@ jobs:
             --base "$BASE" \
             --head "$BRANCH" \
             --title "🔧 Agent-readiness fixes for #${{ steps.pr.outputs.number }}" \
-            --body-file audit/fix-report.md
+            --body-file "$RUNNER_TEMP/fixreport/fix-report.md"

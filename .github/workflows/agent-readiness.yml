@@ -49,14 +49,24 @@ jobs:
           #    Cloudflare Pages all publish one through the Deployments API).
           #    Waits up to ~5 min for the preview to go live.
           elif [ -n "${PR_SHA:-}" ]; then
-            for i in $(seq 1 30); do
-              URL=$(gh api "repos/${GITHUB_REPOSITORY}/deployments?sha=${PR_SHA}&per_page=20" \
-                --jq 'map(select(.environment | test("prod";"i") | not)) | .[0].id' 2>/dev/null | \
-                xargs -I{} gh api "repos/${GITHUB_REPOSITORY}/deployments/{}/statuses" \
-                --jq '[.[] | select(.state=="success")] | .[0].environment_url // empty' 2>/dev/null || true)
-              [ -n "$URL" ] && break
-              echo "waiting for preview deployment ($i/30)…"; sleep 10
-            done
+            # Only wait if this repo actually has a deploy integration that has
+            # registered a deployment for this SHA. Otherwise skip immediately —
+            # polling a repo that will never deploy wastes 5 minutes per PR.
+            DEPLOYS=$(gh api "repos/${GITHUB_REPOSITORY}/deployments?sha=${PR_SHA}&per_page=20" \
+              --jq 'map(select(.environment | test("prod";"i") | not)) | length' 2>/dev/null || echo 0)
+
+            if [ "${DEPLOYS:-0}" -gt 0 ]; then
+              for i in $(seq 1 30); do
+                URL=$(gh api "repos/${GITHUB_REPOSITORY}/deployments?sha=${PR_SHA}&per_page=20" \
+                  --jq 'map(select(.environment | test("prod";"i") | not)) | .[0].id' 2>/dev/null | \
+                  xargs -I{} gh api "repos/${GITHUB_REPOSITORY}/deployments/{}/statuses" \
+                  --jq '[.[] | select(.state=="success")] | .[0].environment_url // empty' 2>/dev/null || true)
+                [ -n "$URL" ] && break
+                echo "waiting for preview deployment ($i/30)…"; sleep 10
+              done
+            else
+              echo "No preview deployment registered for this SHA; skipping the wait."
+            fi
           fi
 
           # 3. fall back to the configured production URL
