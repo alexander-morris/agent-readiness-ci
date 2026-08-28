@@ -429,7 +429,7 @@
     {
       "source": "ora",
       "id": "json-error-responses",
-      "status": "fail"
+      "status": "pass"
     },
     {
       "source": "ora",
@@ -444,7 +444,7 @@
     {
       "source": "ora",
       "id": "pagination-shape",
-      "status": "fail"
+      "status": "pass"
     },
     {
       "source": "ora",
