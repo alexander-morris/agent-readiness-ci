@@ -1,0 +1,750 @@
+{
+  "url": "https://finddomain.io",
+  "auditedAt": "2026-08-28T00:34:45.815Z",
+  "ora": {
+    "score": 82,
+    "grade": "B",
+    "unavailable": null
+  },
+  "iar": {
+    "level": 5,
+    "unavailable": null
+  },
+  "checks": [
+    {
+      "source": "ora",
+      "id": "ard-catalog",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "ai-catalog-published",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "ard-entries-valid",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "ard-trust-manifest",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "agentic-search-usecase",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "agentic-search-specific",
+      "status": "warning"
+    },
+    {
+      "source": "ora",
+      "id": "brand-search-accuracy",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "wikipedia-presence",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "robots-ai-policy-quality",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-registry-listed",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "npm-sdk-package",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "agent-rules-repo",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "agent-plugins-repo",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "skills-sh-listed",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "registry-branding",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "chatgpt-app-listed",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "sitemap",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "content-no-js",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "bot-detection",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "agent-discovery-file",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "agent-skills-index-v2",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "a2a-agent-card",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "pricing-md",
+      "status": "warning"
+    },
+    {
+      "source": "ora",
+      "id": "nlweb-schema-feeds",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-well-known-discovery",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "agent-mode-view",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "link-headers-discovery",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "markdown-url-fallback",
+      "status": "warning"
+    },
+    {
+      "source": "ora",
+      "id": "modular-llms-txt",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "sitemap-lastmod",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "robots-agent-user-policy",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "llms-txt-exists",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "llms-txt-formatting",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "json-ld",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "pricing-info",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "public-api-docs",
+      "status": "warning"
+    },
+    {
+      "source": "ora",
+      "id": "agent-instruction",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "skills-sh-quality",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "json-ld-entity-linking",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "metadata-completeness",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "org-schema-completeness",
+      "status": "warning"
+    },
+    {
+      "source": "ora",
+      "id": "schema-type-breadth",
+      "status": "warning"
+    },
+    {
+      "source": "ora",
+      "id": "trust-anchors",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "llms-txt-links-resolve",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "markdown-link-alternate",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "markdown-frontmatter",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "redirect-hygiene",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "page-token-budget",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "code-fence-validity",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "docs-auth-gate",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "openapi-spec",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "developer-portal",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "api-catalog-rfc9727",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "markdown-negotiation",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "markdown-negotiation-vary",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "agent-ua-markdown",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "agent-crawler-reachability",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-tool-descriptions",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-param-schemas",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-server-identity",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-tool-listing",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-tool-naming",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "public-api",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "oauth-support",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "scoped-permissions",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-auth-mechanism",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-oauth-metadata",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-pkce-s256",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "onboarding-friction",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "web-bot-auth-directory",
+      "status": "warning"
+    },
+    {
+      "source": "ora",
+      "id": "oauth-protected-resource",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "auth-md-exists",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "auth-md-structure",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "auth-md-walkthrough-simulation",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "agent-auth-discovery-metadata",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "agent-auth-www-authenticate",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "agent-auth-endpoints-reachable",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-server",
+      "status": "warning"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-error-handling",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-transport-modern",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "webmcp",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "rate-limit-headers",
+      "status": "warning"
+    },
+    {
+      "source": "ora",
+      "id": "idempotency-key-support",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "json-error-responses",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "api-error-model",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "api-versioning-policy",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "pagination-shape",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "async-job-pattern",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "cli-tool",
+      "status": "warning"
+    },
+    {
+      "source": "ora",
+      "id": "rest-sdk-packages",
+      "status": "warning"
+    },
+    {
+      "source": "ora",
+      "id": "nlweb-ask",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "nlweb-streaming",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "response-schema-coverage",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-tool-annotations",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-server-card",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-multi-surface-coverage",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "sandbox-environment",
+      "status": "warning"
+    },
+    {
+      "source": "ora",
+      "id": "batch-endpoints",
+      "status": "fail"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-resource-listing",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "graphql-error-type-definition",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "graphql-versioning-policy",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "graphql-pagination-pattern",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "graphql-async-job-pattern",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "graphql-schema-completeness",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "graphql-batch-mutations",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "agent-friendly-404",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "ax-document-structure",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "ax-native-controls",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "ax-accessible-names",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "ax-form-labeling",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "ax-tree-injection-safe",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-app-registry",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "a2ui-support",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-apps-ui-quality",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-view-domain",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-view-csp",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "api-schema-analysis",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "function-calling-compat",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "mcp-resource-quality",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "mpp-support",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "x402-support",
+      "status": "pass"
+    },
+    {
+      "source": "ora",
+      "id": "ucp-support",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "acp-support",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "acp-delegate-payment",
+      "status": "na"
+    },
+    {
+      "source": "ora",
+      "id": "ap2-support",
+      "status": "na"
+    },
+    {
+      "source": "iar",
+      "id": "robotsTxt",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "sitemap",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "linkHeaders",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "dnsAid",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "markdownNegotiation",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "robotsTxtAiRules",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "contentSignals",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "webBotAuth",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "apiCatalog",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "oauthDiscovery",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "oauthProtectedResource",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "authMd",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "mcpServerCard",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "a2aAgentCard",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "agentSkills",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "webMcp",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "ard",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "x402",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "mpp",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "ucp",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "acp",
+      "status": "pass"
+    },
+    {
+      "source": "iar",
+      "id": "ap2",
+      "status": "pass"
+    }
+  ]
+}
