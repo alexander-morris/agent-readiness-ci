@@ -1,0 +1,105 @@
+name: Agent readiness autofix
+
+# Opens a PR *into the PR branch* carrying the mechanically-derivable fixes.
+#
+# Opt-in, not automatic: it triggers on the `agent-readiness:fix` label or a
+# `/agent-fix` comment. Auto-opening a PR on every push would be noise, and the
+# generated files are scaffolds that need a human read before merge.
+on:
+  pull_request:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    if: >-
+      (github.event_name == 'pull_request' && github.event.label.name == 'agent-readiness:fix') ||
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+       contains(github.event.comment.body, '/agent-fix'))
+    steps:
+      - name: Resolve PR head
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          PR=${{ github.event.pull_request.number || github.event.issue.number }}
+          gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR}" > pr.json
+          echo "number=$PR" >> "$GITHUB_OUTPUT"
+          echo "head_ref=$(jq -r .head.ref pr.json)" >> "$GITHUB_OUTPUT"
+          echo "same_repo=$(jq -r '.head.repo.full_name == .base.repo.full_name' pr.json)" >> "$GITHUB_OUTPUT"
+
+      # A fork's branch is not writable with GITHUB_TOKEN, so we cannot open a
+      # PR into it. Say so plainly instead of failing silently.
+      - name: Explain fork limitation
+        if: steps.pr.outputs.same_repo != 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              ...context.repo, issue_number: ${{ steps.pr.outputs.number }},
+              body: '🔧 Autofix cannot open a PR into a **fork** branch — `GITHUB_TOKEN` has no write access there. Run `node scripts/agent-readiness-fix.mjs --url <your-preview-url> --public public` locally and commit the result.'
+            });
+
+      - uses: actions/checkout@v4
+        if: steps.pr.outputs.same_repo == 'true'
+        with:
+          ref: ${{ steps.pr.outputs.head_ref }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        if: steps.pr.outputs.same_repo == 'true'
+        with:
+          node-version: '20'
+
+      - name: Fetch latest audit for this PR
+        if: steps.pr.outputs.same_repo == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p audit
+          RUN=$(gh run list --workflow 'Agent readiness' --branch '${{ steps.pr.outputs.head_ref }}' \
+                --limit 1 --json databaseId --jq '.[0].databaseId' || true)
+          [ -n "$RUN" ] && gh run download "$RUN" -n agent-readiness -D audit || \
+            echo '{"checks":[]}' > audit/result.json
+
+      - name: Generate fixes
+        if: steps.pr.outputs.same_repo == 'true'
+        id: gen
+        env:
+          VAR_URL: ${{ vars.AGENT_READINESS_URL }}
+        run: |
+          node scripts/agent-readiness-fix.mjs \
+            --url "$VAR_URL" \
+            --public "${{ vars.AGENT_READINESS_PUBLIC_DIR || 'public' }}" \
+            --audit audit/result.json
+          echo "count=$(cat audit/fix-count.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Open PR into the PR branch
+        if: steps.pr.outputs.same_repo == 'true' && steps.gen.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ steps.pr.outputs.head_ref }}
+        run: |
+          set -euo pipefail
+          BRANCH="agent-readiness/fix-${{ steps.pr.outputs.number }}-${GITHUB_RUN_ID}"
+          git config user.name  "agent-readiness[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -A -- . ':!audit'
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -m "chore(agent-readiness): add derivable agent-discovery files"
+          git push origin "$BRANCH"
+
+          gh pr create \
+            --base "$BASE" \
+            --head "$BRANCH" \
+            --title "🔧 Agent-readiness fixes for #${{ steps.pr.outputs.number }}" \
+            --body-file audit/fix-report.md

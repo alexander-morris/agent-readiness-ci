@@ -1,0 +1,58 @@
+name: Agent readiness comment
+
+# Posts/updates the sticky PR comment produced by agent-readiness.yml.
+# Split into its own workflow_run so it holds write permissions WITHOUT ever
+# checking out or executing PR-author code — the standard safe pattern for
+# commenting on fork pull requests.
+on:
+  workflow_run:
+    workflows: ['Agent readiness']
+    types: [completed]
+
+permissions:
+  pull-requests: write
+  actions: read
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.event == 'pull_request'
+    steps:
+      - name: Download audit artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: agent-readiness
+          path: audit
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Post or update sticky comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const pr = Number(fs.readFileSync('audit/pr-number.txt', 'utf8').trim());
+            if (!pr) { core.info('No PR number; nothing to comment on.'); return; }
+
+            let body = fs.readFileSync('audit/comment.md', 'utf8');
+            const MARKER = '<!-- agent-readiness-audit -->';
+            if (!body.includes(MARKER)) body = `${MARKER}\n${body}`;
+
+            // GitHub rejects comments over 65536 chars.
+            if (body.length > 65000) {
+              body = body.slice(0, 64800) + '\n\n…report truncated. See the workflow artifact for the full audit.';
+            }
+
+            const { owner, repo } = context.repo;
+            const existing = await github.paginate(
+              github.rest.issues.listComments, { owner, repo, issue_number: pr, per_page: 100 }
+            );
+            const mine = existing.find(c => c.body?.includes(MARKER));
+
+            if (mine) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+              core.info(`Updated comment ${mine.id}`);
+            } else {
+              const { data } = await github.rest.issues.createComment({ owner, repo, issue_number: pr, body });
+              core.info(`Created comment ${data.id}`);
+            }

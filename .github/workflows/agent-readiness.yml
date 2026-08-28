@@ -1,0 +1,108 @@
+name: Agent readiness
+
+# Runs on every PR. This job never needs write permissions or secrets, so it is
+# safe for fork PRs; the sticky comment is posted by agent-readiness-comment.yml
+# via workflow_run, which does have write access.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: URL to audit (overrides auto-detection)
+        required: false
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency:
+  group: agent-readiness-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Resolve target URL
+        id: target
+        env:
+          INPUT_URL: ${{ github.event.inputs.url }}
+          VAR_URL: ${{ vars.AGENT_READINESS_URL }}
+          GH_TOKEN: ${{ github.token }}
+          PR_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          URL=""
+
+          # 1. explicit workflow_dispatch input
+          if [ -n "${INPUT_URL:-}" ]; then
+            URL="$INPUT_URL"
+
+          # 2. a preview deployment for this PR's head SHA (Vercel / Netlify /
+          #    Cloudflare Pages all publish one through the Deployments API).
+          #    Waits up to ~5 min for the preview to go live.
+          elif [ -n "${PR_SHA:-}" ]; then
+            for i in $(seq 1 30); do
+              URL=$(gh api "repos/${GITHUB_REPOSITORY}/deployments?sha=${PR_SHA}&per_page=20" \
+                --jq 'map(select(.environment | test("prod";"i") | not)) | .[0].id' 2>/dev/null | \
+                xargs -I{} gh api "repos/${GITHUB_REPOSITORY}/deployments/{}/statuses" \
+                --jq '[.[] | select(.state=="success")] | .[0].environment_url // empty' 2>/dev/null || true)
+              [ -n "$URL" ] && break
+              echo "waiting for preview deployment ($i/30)…"; sleep 10
+            done
+          fi
+
+          # 3. fall back to the configured production URL
+          if [ -z "$URL" ] && [ -n "${VAR_URL:-}" ]; then
+            URL="$VAR_URL"
+            echo "::notice::No preview deployment found; auditing configured AGENT_READINESS_URL instead."
+          fi
+
+          if [ -z "$URL" ]; then
+            echo "::error::No URL to audit. Set repository variable AGENT_READINESS_URL, or ensure your host publishes a preview deployment."
+            exit 1
+          fi
+
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "Auditing $URL"
+
+      - name: Run agent-readiness audit
+        id: audit
+        continue-on-error: true
+        run: |
+          node scripts/agent-readiness-audit.mjs \
+            --url "${{ steps.target.outputs.url }}" \
+            --out audit \
+            --baseline .agent-readiness-baseline.json \
+            ${MIN_SCORE:+--min-score "$MIN_SCORE"}
+        env:
+          MIN_SCORE: ${{ vars.AGENT_READINESS_MIN_SCORE }}
+
+      - name: Stage comment payload
+        if: always()
+        run: |
+          mkdir -p audit
+          echo "${{ github.event.pull_request.number }}" > audit/pr-number.txt
+          echo "${{ steps.audit.outcome }}" > audit/outcome.txt
+          [ -f audit/comment.md ] || echo "Agent-readiness audit did not produce a report." > audit/comment.md
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent-readiness
+          path: audit/
+          retention-days: 7
+
+      # Fails the check run without blocking the comment job.
+      - name: Enforce gate
+        if: steps.audit.outcome == 'failure'
+        run: |
+          echo "::error::$(cat audit/status.txt 2>/dev/null || echo 'agent-readiness gate failed')"
+          exit 1
